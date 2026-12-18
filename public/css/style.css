@@ -64,7 +64,7 @@ body{
 .card-body{
     padding: 0 !important;
 }
-.card-text{
+.card-text{ 
    font-weight: 450; 
 }
 .listing-link{
@@ -81,4 +81,9 @@ body{
 }
 .add-btn{
     background-color: #fe424d !important;
+}
+/* edit page  btn  */
+/* show image  */
+.show-image{
+    height: 30vh;
 }

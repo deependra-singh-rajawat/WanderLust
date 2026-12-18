@@ -1,17 +1,101 @@
+<!-- <% layout("/layouts/boilerplate") %>
+<div class="row">
+    <div class="col-8 offset-2">
+          <h3>Listing Details: </h3
+        <div class="card col-6">
+    <img src="<%= listing.image %>" class="card-img-top show-image" alt="listing_image">
+    <div class="card-body">
+    <p class="card-text">
+        <%= listing.title %>
+        <%= listing.description %>
+        &#8377; <%= listing.price.toLocaleString("en-IN") %>
+        <%= listing.location %>
+       <%= listing.country %>
+    </p>
+    <a  class="btn btn-dark" href="/listings/<%= listing._id %>/edit">Edit this listing </a>
+    </div>
+</div>
+    </div>
+</div>
+</div> -->
 <% layout("/layouts/boilerplate") %>
-<body>
-    <h3>Listing Details: </h3>
-    <ul>
-        <li><%= listing.title %></li>
-        <li><%= listing.description %></li>
-        <li>&#8377; <%= listing.price.toLocaleString("en-IN") %></li>
-        <li><%= listing.location %></li>
-        <li><%= listing.country %></li>
-    </ul>
-    <br>
-    <a href="/listings/<%= listing._id %>/edit">Edit this listing </a>
-    <br><br>
-    <form method="POST" action="/listings/<%= listing._id%>?_method=DELETE">
-        <button>Delete this listing </button>
-    </form>
-</body>
+
+<div class="container mt-4 mb-5">
+
+    <h2 class="text-center mb-4">Listing Details</h2>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+                <!-- Listing Image -->
+                <img
+                    src="<%= listing.image %>"
+                    class="card-img-top"
+                    alt="listing_image"
+                    style="height: 350px; object-fit: cover;"
+                >
+
+                <!-- Card Body -->
+                <div class="card-body p-4">
+
+                    <h3 class="card-title fw-bold mb-3">
+                        <%= listing.title %>
+                    </h3>
+
+                    <p class="text-muted mb-3">
+                        <%= listing.description %>
+                    </p>
+
+                    <hr>
+
+                    <!-- Price -->
+                    <h4 class="fw-bold text-danger mb-3">
+                        &#8377; <%= listing.price.toLocaleString("en-IN") %>
+                        <span class="text-muted fs-6 fw-normal">/ night</span>
+                    </h4>
+
+                    <!-- Location -->
+                    <p class="mb-2">
+                        <i class="fa-solid fa-location-dot text-danger"></i>
+                        <b>Location:</b> <%= listing.location %>
+                    </p>
+
+                    <p class="mb-4">
+                        <i class="fa-solid fa-globe text-primary"></i>
+                        <b>Country:</b> <%= listing.country %>
+                    </p>
+
+                    <hr>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 mt-3">
+
+                        <a
+                            href="/listings/<%= listing._id %>/edit"
+                            class="btn btn-dark rounded-pill px-4">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Edit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="/listings/<%= listing._id %>?_method=DELETE">
+
+                            <button class="btn btn-danger rounded-pill px-4">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
