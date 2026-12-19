@@ -3,32 +3,38 @@
 <div class="row"> 
     <div class="col-8 offset-2">
     <h1>Edit your listing</h1>
-<form method="POST" action="/listings/<%= listing._id%>?_method=PUT">
+<form method="POST" action="/listings/<%= listing._id%>?_method=PUT" novalidate class="needs-validation">
     <div class="mb-2">
         <label for="title" class="form-label">Title </label>
-        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control"> 
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required> 
+        <div class="valid-feedback">Title look good!</div>
     </div>
     <div class="mb-2">
         <label for="description" class="form-label">Description </label>
-        <textarea  name="listing[description]" placeholder="enter description" class="form-control" ><%= listing.description %></textarea>
+        <textarea  name="listing[description]" placeholder="enter description" class="form-control" required><%= listing.description %></textarea>
+        <div class="invalid-feedback">Please enter a short description !</div>
     </div>
     <div class="mb-2">
         <label for="image" class="form-label">Image </label>
-        <input type="text" name="listing[image]" class="form-control"  value="<%= listing.image %>">
+        <input type="text" name="listing[image]" class="form-control" required value="<%= listing.image %>">
+        <div class="invalid-feedback">Please enter a valid link for image !</div>
     </div>
     <div class="row">
         <div class="mb-2 col-md-4">
         <label for="price" class="form-label">Price </label>
-        <input type="number" name="listing[price]" class="form-control" value="<%= listing.price %>">       
+        <input type="number" name="listing[price]" class="form-control" required  value="<%= listing.price %>">   
+        <div class="invalid-feedback">Price should be valid!</div>
     </div>
         <div class="mb-2 col-md-8">
         <label for="location" class="form-label">Location </label>
-        <input type="text" name="listing[location]" class="form-control" value="<%= listing.location %>">
+        <input type="text" name="listing[location]" required class="form-control" value="<%= listing.location %>">
+        <div class="invalid-feedback">Location shoul be valid!</div>
     </div>
     </div>
     <div class="mb-2">
         <label for="country" class="form-label">Country </label>
-        <input type="text" name="listing[country]"   class="form-control" value="<%= listing.country %>" >
+        <input type="text" name="listing[country]"   class="form-control" required value="<%= listing.country %>" >
+        <div class="invalid-feedback">country name shoul be valid!</div>
     </div>
     <br>
     <button class="btn btn-dark add-btn" >Edit</button>

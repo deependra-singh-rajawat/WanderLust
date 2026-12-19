@@ -1,6 +1,8 @@
 // listing h schema or model h 
 const mongoose = require("mongoose");
 let Schema = mongoose.Schema;
+const DEFAULT_IMAGE =
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=60";
 
 // model
 const ListingSchema = new Schema({
@@ -11,10 +13,15 @@ const ListingSchema = new Schema({
     description: String,
     image: {
         type: String,
-        default: "https://www.istockphoto.com/photo/maldives-swimming-pool-at-tropical-island-resort-hotel-beach-with-palm-trees-and-sun-gm2176590755-596071589?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Fhotel-beach&utm_term=hotel+beach%3A%3A%3A%3A484d3775-3fe8-4296-89ee-5a5bf0e6587e",
-        set: (v) => v === "" ? "https://www.istockphoto.com/photo/maldives-swimming-pool-at-tropical-island-resort-hotel-beach-with-palm-trees-and-sun-gm2176590755-596071589?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Fhotel-beach&utm_term=hotel+beach%3A%3A%3A%3A484d3775-3fe8-4296-89ee-5a5bf0e6587e" : v,
+        default: DEFAULT_IMAGE,
+        set: (v) =>
+            typeof v === "string" && v.trim() !== "" ? v.trim() : DEFAULT_IMAGE,
     },
-    price: Number,
+    price: {
+        type: Number,
+        required: true,
+        min: 0,
+    },
     location: String,
     country: String,
 });
