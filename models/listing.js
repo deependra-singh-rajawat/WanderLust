@@ -1,9 +1,10 @@
 // listing h schema or model h 
 const mongoose = require("mongoose");
 let Schema = mongoose.Schema;
+const Review = require("./review.js")
 const DEFAULT_IMAGE =
     "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=60";
-
+ 
 // model
 const ListingSchema = new Schema({
     title: {
@@ -24,7 +25,19 @@ const ListingSchema = new Schema({
     },
     location: String,
     country: String,
+    reviews:[
+        {
+          type: Schema.Types.ObjectId,
+          ref: "Review",
+        }
+    ]
 });
+ListingSchema.post("findOneAndDelete", async(listing) =>{
+    if(listing){
+    await Review.deleteMany({_id: {$in: listing.reviews}});
+    }
+});
+
 //schema
 const Listing = mongoose.model("Listing",ListingSchema);
 

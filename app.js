@@ -1,20 +1,20 @@
 const express = require("express");
 const app = express();
-const Listing = require("./models/listing.js");
 const mongoose = require("mongoose");
 const path = require("path");
 const methdOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const wrapAsync = require("./utils/warpAsync.js");
+ const session = require("express-session");
+const listings = require("./routes/listing.js");
+const reviews = require("./routes/review.js");path
 const ExpressError = require("./utils/ExpressError.js");
-const {listingSchema} = require("./schema.js");
-const { resourceUsage } = require("process");
+const flash = require("connect-flash");
 app.set("view engine", "ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.static(path.join(__dirname,"/public")));
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
-app.use(methdOverride("_method"));
+app.use(methdOverride("_method")); 
 main().then(res => console.log("connectedd to db"))
 .catch(err => console.log(err));
 async function main() {
@@ -22,101 +22,32 @@ async function main() {
 }
 app.engine('ejs', ejsMate);
 
+const sessionOptions = {
+    secret: "mysupersecretcode",
+    resave: false,
+    saveUninitialized : true,
+    cookie: {
+        expires : Date.now()+ 7*24*60*60*1000,
+        maxAge:  7*24*60*60*1000,
+        httpOnly: true,
+    },
+};
 app.get("/",(req,res) => {
     res.send("hi , I am root ");
 });
 
-// schema k validation ko middlware ko conver karna 
-const validateListing = (req,res,next) =>{
-    let {error} = listingSchema.validate(req.body);
-    if(error){
-        let errMsg = error.details.map((el) => el.message).join(",");
-        throw new ExpressError(400,errMsg);
-    }  
-    else{
-        next();
-    }
-};
+app.use(session(sessionOptions));
+app.use(flash());
 
-//index route 
-app.get("/listings",wrapAsync( async (req,res) =>{
-    const allListing = await Listing.find({});
-    res.render("listings/index.ejs",{allListing});
-}));
-
-// Create : New & Create ye :id se pahle likhe h varna {cast to object failed value aaji h }
-app.get("/listings/new", (req,res) => {
-    res.render("listings/new.ejs");
+app.use((req,res,next) =>{
+    res.locals.success = req.flash("success");
+    res.locals.error = req.flash("error");
+    next();
 });
 
+app.use("/listings", listings);
+app.use("/listings/:id/reviews", reviews);
 
-// ye request aayegi index.ejs se //  show route 
-app.get("/listings/:id",wrapAsync(async(req,res) => {
-    let {id} = req.params;
-    const listing = await Listing.findById(id);
-    res.render("listings/show.ejs",{listing});
-}));
-
-// new se request aarhi h 
-// post m body se aati h request 
-app.post("/listings",validateListing, wrapAsync(async (req,res,next)=>{
-        // if(!req.body.listing){
-        //     throw new ExpressError(400,"Send valid data for listing")
-        // }
-        // let listing = new Listing(req.body.listing);
-        // if(!listing.title){
-        //     throw new ExpressError(400,"Title is missing!")
-        // }
-        // if(!listing.description){
-        //     throw new ExpressError(400,"Description is missing!")
-        // }
-        // if(!listing.location){
-        //     throw new ExpressError(400,"Location is missing!")
-        // }
-        // let{title,description,image,price,location,country} = req.body;
-
-        let listing = new Listing(req.body.listing);
-        await listing.save();
-        res.redirect("/listings");
-}));
-
-// get edit
-app.get("/listings/:id/edit",wrapAsync(async(req,res) =>{
-    let {id} = req.params;
-    let listing = await Listing.findById(id);
-    res.render("listings/edit.ejs",{listing});
-}));
-
-app.put("/listings/:id",validateListing, wrapAsync( async (req,res)=>{
-    if(!req.body.listing){
-            throw new ExpressError(400,"Send valid data for listing")
-    }
-    let {id} = req.params;
-    // let listing = new Listing(req.body.listing);
-    console.log(req.body.listing);
-    await Listing.findByIdAndUpdate(id,{...req.body.listing});
-    res.redirect("/listings");
-}));
-
-// DELETE 
-app.delete("/listings/:id",wrapAsync( async (req,res) => {
-    let {id} = req.params;
-    await Listing.findByIdAndDelete(id);
-    res.redirect("/listings");
-}));
-// app.get("/testListin", async (req,res) => {
-// // ek document add karwa rhe h 
-//     let sampleListing = new Listing({
-//         title: "my home",
-//         description: "by the beach",
-//         price: 1200,
-//         location: "Calangute, Goa",
-//         country: "India",
-//     });
-//     await sampleListing.save();
-//     console.log("sample was saved");
-//     res.send("sucessfull testing ");
-// });
 
 // => kya hoga ki ni glt url p request bej di to kuch response to jana chaiye na 
 app.use("/{*splat}",(req,res,next)=>{
@@ -134,6 +65,7 @@ app.use((err,req,res,next) =>{
 // app.use((err,req,res,next) =>{
 //     res.send("something went wrong!");
 // });
+
 app.listen(8080, () => {
     console.log("server is listening ");
 });

@@ -51,7 +51,7 @@ body{
 }
 
 /* Card */
-.card{
+.listing-card {
     border: none !important;
     margin-bottom: 2rem;
 }
@@ -84,6 +84,9 @@ body{
 }
 /* edit page  btn  */
 /* show image  */
-.show-image{
-    height: 30vh;
+.show-img{
+    height: 35vh;
 }
+
+
+ /* reviews  */

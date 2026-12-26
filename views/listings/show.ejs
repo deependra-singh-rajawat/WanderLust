@@ -1,85 +1,76 @@
+<!-- ```ejs -->
 <% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+    <div class="col-8 offset-3">
+        <h3><%= listing.title %></h3>
+    </div>
+    <div class="card col-6 offset-3 show-card listing-card">
+        <img src="<%= listing.image %>" class="card-img-top show-img" alt="listing_image" />
+        <div class="card-body"> <p class="card-text"> <%= listing.description %> <br />
+                &#8377; <%= listing.price.toLocaleString("en-IN") %> <br />
+                <i class="fa-solid fa-location-dot"></i>
+                <%= listing.location %> <br />
+                <i class="fa-solid fa-globe"></i>
+                <%= listing.country %>
+                </p>
+            <!-- Edit and Delete Buttons -->
+            <div class="d-flex gap-3 mt-3">
 
-<div class="container mt-4 mb-5">
+                <a
+                    href="/listings/<%= listing._id %>/edit"
+                    class="btn btn-dark rounded-pill px-4">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Edit
+                </a>
 
-    <h2 class="text-center mb-4">Listing Details</h2>
+                <form
+                    method="POST"
+                    action="/listings/<%= listing._id %>?_method=DELETE">
 
-    <div class="row justify-content-center">
+                    <button class="btn btn-dark rounded-pill px-4">
+                        Delete
+                    </button>
 
-        <div class="col-lg-8 col-md-10">
+                </form>
 
-            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-
-                <!-- Listing Image -->
-                <img
-                    src="<%= listing.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=60' %>"
-                    class="card-img-top"
-                    alt="listing_image"
-                    style="height: 350px; object-fit: cover;"
-                >
-
-                <!-- Card Body -->
-                <div class="card-body p-4">
-
-                    <h3 class="card-title fw-bold mb-3">
-                        <%= listing.title %>
-                    </h3>
-
-                    <p class="text-muted mb-3">
-                        <%= listing.description %>
-                    </p>
-
-                    <hr>
-
-                    <!-- Price -->
-                    <h4 class="fw-bold text-danger mb-3">
-                        <% if (listing.price != null && !Number.isNaN(Number(listing.price))) { %>
-                            &#8377; <%= Number(listing.price).toLocaleString("en-IN") %>
-                        <% } else { %>
-                            Price not available
-                        <% } %>
-                        <span class="text-muted fs-6 fw-normal">/ night</span>
-                    </h4>
-
-                    <!-- Location -->
-                    <p class="mb-2">
-                        <i class="fa-solid fa-location-dot text-danger"></i>
-                        <b>Location:</b> <%= listing.location %>
-                    </p>
-
-                    <p class="mb-4">
-                        <i class="fa-solid fa-globe text-primary"></i>
-                        <b>Country:</b> <%= listing.country %>
-                    </p>
-
-                    <hr>
-
-                    <!-- Buttons -->
-                    <div class="d-flex gap-3 mt-3">
-
-                        <a
-                            href="/listings/<%= listing._id %>/edit"
-                            class="btn btn-dark rounded-pill px-4">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            Edit
-                        </a>
-
-                        <form
-                            method="POST"
-                            action="/listings/<%= listing._id %>?_method=DELETE">
-
-                            <button class="btn btn-danger rounded-pill px-4">
-                                <i class="fa-solid fa-trash"></i>
-                                Delete
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </div>
             </div>
 
+    <!-- Review Section -->
+    <div >
+        <hr>
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+            <div class="mb-3">
+                <label for="rating" class="form-label">Rating</label>
+                <input type="range" min="1" max="5" name="review[rating]" class="form-range">
+            </div>
+            <div class="mb-3">
+                <label for="comments" class="form-label">Commetns</label>
+                <textarea name="review[comment]" id="comments" rows="5" cols="25" class="form-control" required></textarea>
+                <div class="invalid-feedback">Please enter a short Review!</div>
+            </div>
+            <button class="btn btn-outline-dark" >Submit</button>
+        </form>
+
+        <hr>
+            <p> <b>  All Reviews </b></p>
+    <div class="row ">
+        <%for(review of listing.reviews){%>
+            <div class="card col-5 ms-3 mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">John Doe</h5>
+                    <p class="card-text"><%=review.comment %></p>
+                    <p class="card-text"><%=review.rating %> stars</p>
+                </div>
+                <form class="mb-3 mt-1" method="POST" action="/listings/<%=listing._id%>/reviews/<%= review._id%>?_method=DELETE">
+                    <button class="btn  btn-sm btn-dark" >Delete </button>
+                </form>
+            </div>
+        <%}%>
+    </div>
+
+    </div>
+            </div>
         </div>
     </div>
-</div>
+
