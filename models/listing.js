@@ -1,7 +1,8 @@
 // listing h schema or model h 
 const mongoose = require("mongoose");
 let Schema = mongoose.Schema;
-const Review = require("./review.js")
+const User = require("./user.js");
+const Review = require("./review.js");
 const DEFAULT_IMAGE =
     "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=60";
  
@@ -30,7 +31,11 @@ const ListingSchema = new Schema({
           type: Schema.Types.ObjectId,
           ref: "Review",
         }
-    ]
+    ],
+    owner: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+    },
 });
 ListingSchema.post("findOneAndDelete", async(listing) =>{
     if(listing){

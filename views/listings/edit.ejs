@@ -2,7 +2,7 @@
 <body>
 <div class="row"> 
     <div class="col-8 offset-2">
-    <h1>Edit your listing</h1>
+    <h1 >Edit your listing</h1>
 <form method="POST" action="/listings/<%= listing._id%>?_method=PUT" novalidate class="needs-validation">
     <div class="mb-2">
         <label for="title" class="form-label">Title </label>
@@ -38,9 +38,7 @@
     </div>
     <br>
     <button class="btn btn-dark add-btn" >Edit</button>
-</form> <br>
-<form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-    <button class="btn btn-dark add-btn" >Delete this listing </button>
+</form>
 </form>
 </body>
   </div>
